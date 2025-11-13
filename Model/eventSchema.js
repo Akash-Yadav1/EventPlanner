@@ -3,7 +3,10 @@ import mongoose, { Schema } from "mongoose";
 const eventSchema = new Schema({
   title: String,
   description: String,
-  date: Date.now,
+  date: {
+    type: Date,
+    required: true,
+  },
   start: {
     type: String,
     validate: {
@@ -19,6 +22,11 @@ const eventSchema = new Schema({
     },
   },
   location: String,
+  createdBy: {
+    type: Schema.Types.ObjectId,
+    ref: "User",
+    required: true,
+  },
 });
 
 const Event = mongoose.model("Event", eventSchema);
