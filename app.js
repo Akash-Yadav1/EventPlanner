@@ -5,6 +5,8 @@ import { fileURLToPath } from "url";
 import mongoose from "mongoose";
 import methodOverride from "method-override";
 import ejsMate from "ejs-mate";
+import Event from "./Model/eventSchema.js";
+import Rsvp from "./Model/rsvpSchema.js";
 
 configDotenv({ path: [".env.local", ".env"] });
 const app = express();
@@ -22,16 +24,26 @@ app.use(methodOverride("_method"));
 async function main() {
   await mongoose.connect(process.env.MONGO_DB);
 }
-// main()
-//   .then((res) => {
-//     console.log("connected successfully");
-//   })
-//   .catch((e) => {
-//     console.log(e);
-//   });
+main()
+  .then((res) => {
+    console.log("connected successfully");
+  })
+  .catch((e) => {
+    console.log(e);
+  });
 
-app.get("/", (req, res) => {
-  res.render("index.ejs");
+app.get("/", async (req, res) => {
+  let allEvent = await Event.find({});
+  res.render("index.ejs", { allEvent });
+});
+
+app.put("/rsvp/:id", async (req, res) => {
+  let { id } = req.params;
+  let rsvp = await Rsvp.findOne({ event: id });
+  let status = req.body.rsvp?.status || req.body.status;
+  rsvp.status = status;
+  await rsvp.save();
+  res.redirect("/");
 });
 
 app.listen(process.env.PORT, () => {

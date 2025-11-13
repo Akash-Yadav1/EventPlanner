@@ -1,17 +1,63 @@
 <% layout("/layout/boilerplate.ejs") %>
 <body>
   <div>
+    <% for( event of allEvent ) { %>
     <div class="card mt-4" style="width: 18rem">
       <div class="card-body">
-        <h5 class="card-title">Card title</h5>
-        <h6 class="card-subtitle mb-2 text-body-secondary">Card subtitle</h6>
-        <p class="card-text">
-          Some quick example text to build on the card title and make up the
-          bulk of the card’s content.
-        </p>
-        <a href="#" class="card-link">Card link</a>
-        <a href="#" class="card-link">Another link</a>
+        <h5 class="card-title"><%=event.title%></h5>
+        <h6 class="card-subtitle mb-2 text-body-secondary">
+          Start:<%= event.start %> &nbsp; End:<%= event.end %>
+        </h6>
+        <p class="card-text"><%= event.description %></p>
+        <p class="card-text">Location: <%= event.location %></p>
+        <p class="card-text">By: <%= event.createdBy %></p>
+
+        <div class="dropdown">
+          <button
+            class="btn btn-secondary dropdown-toggle"
+            type="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Select
+          </button>
+          <ul class="dropdown-menu">
+            <li>
+              <form
+                class="rsvp-form"
+                action="/rsvp/<%= event._id %>?_method=PUT"
+                method="POST"
+              >
+                <input type="hidden" name="rsvp[status]" value="Going" />
+                <button type="submit" class="dropdown-item">Going</button>
+              </form>
+            </li>
+            <li>
+              <form
+                class="rsvp-form"
+                action="/rsvp/<%= event._id %>?_method=PUT"
+                method="post"
+                data-event="<%= event._id %>"
+              >
+                <input type="hidden" name="rsvp[status]" value="Maybe" />
+                <button type="submit" class="dropdown-item">Maybe</button>
+              </form>
+            </li>
+            <li>
+              <form
+                class="rsvp-form"
+                action="/rsvp/<%= event._id %>?_method=PUT"
+                method="post"
+                data-event="<%= event._id %>"
+              >
+                <input type="hidden" name="rsvp[status]" value="Deny" />
+                <button type="submit" class="dropdown-item">Rejected</button>
+              </form>
+            </li>
+          </ul>
+        </div>
       </div>
+      <% } %>
     </div>
   </div>
 </body>
